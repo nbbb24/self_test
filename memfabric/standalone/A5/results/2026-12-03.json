@@ -1,0 +1,98 @@
+{
+  "source_ref": "origin/standalone",
+  "commit": "88fc88802b1fb309ef3338a6b5aaf57a6cbbb546",
+  "image_id": "202806159477ff8bbd632630415eba429a9208428ecdf5658c2bb710c9a42cf1",
+  "hardware": "Ascend950DT",
+  "npu_smi_driver": "25.6.rc3",
+  "cann": "9.2.1",
+  "python": "3.12.16",
+  "transport": "DEVICE_URMA",
+  "pool_bytes_per_rank": 1073741824,
+  "payload_bytes": [
+    4096,
+    65536,
+    1048576,
+    4194304
+  ],
+  "total_verified_checks": 304,
+  "torch_imported": false,
+  "normal_cleanup": true,
+  "product_source_modified": false,
+  "wheel_sha256": "7dd63320ea1274c8532600bff9411f24163e1c031beb1621ff96ea6e83f8ef09",
+  "kernel_sha256": "827ab5937924746b1b3c866b596d461ab61acef15ed39d9bbc7cac23c4587bce",
+  "cases": [
+    {
+      "case": "single_node_a_dram",
+      "status": "PASS",
+      "checks": 4,
+      "error_count": 0
+    },
+    {
+      "case": "dual_node_a_dram",
+      "status": "PASS",
+      "checks": 48,
+      "error_count": 0
+    },
+    {
+      "case": "single_node_a_hbm",
+      "status": "PASS",
+      "checks": 4,
+      "error_count": 0
+    },
+    {
+      "case": "dual_node_a_hbm",
+      "status": "PASS",
+      "checks": 48,
+      "error_count": 0
+    },
+    {
+      "case": "single_node_b_dram",
+      "status": "PASS",
+      "checks": 4,
+      "error_count": 0
+    },
+    {
+      "case": "dual_node_b_dram",
+      "status": "PASS",
+      "checks": 48,
+      "error_count": 0
+    },
+    {
+      "case": "single_node_b_hbm",
+      "status": "PASS",
+      "checks": 4,
+      "error_count": 0
+    },
+    {
+      "case": "dual_node_b_hbm",
+      "status": "PASS",
+      "checks": 48,
+      "error_count": 0
+    },
+    {
+      "case": "cross_node_dram",
+      "status": "PASS",
+      "checks": 48,
+      "error_count": 0
+    },
+    {
+      "case": "cross_node_hbm",
+      "status": "PASS",
+      "checks": 48,
+      "error_count": 0
+    }
+  ],
+  "configuration": {
+    "MF_HYBM_RDMA_SWAP_SPACE_SIZE": "64",
+    "MF_HYBM_URMA_SWAP_SPACE_SIZE": "64",
+    "MF_HYBM_ENABLE_4K_PAGE": "1"
+  },
+  "limits": [
+    "A5 DEVICE_URMA functional verification only; performance and long-duration stress were not measured.",
+    "Generic DEVICE_RDMA example failed without a device RoCE interface; no RoCE configuration was changed.",
+    "4K page fallback was enabled per process because host HugePages_Total=0; no system page settings changed."
+  ],
+  "test_date": "2026-12-03",
+  "version": "1.5.0",
+  "private_aicpu_payload_verified": true
+}
