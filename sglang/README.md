@@ -5,6 +5,30 @@ hardware-specific or operationally expensive for a normal unit-test suite.
 
 ## Tests
 
+### Ascend Prefill/Decode smoke test
+
+[`sglang_test.sh`](sglang_test.sh) starts one Prefill worker, one Decode worker,
+and the PD router on a single Linux host. Run it in an Ascend-enabled SGLang
+environment with `sglang_router`, curl 7.76 or newer, the model weights, and a
+reachable MemFabric store.
+
+```bash
+ASCEND_MF_STORE_URL='tcp://<store-host>:31001' \
+  bash sglang/sglang_test.sh
+```
+
+Replace `<store-host>` with the address of the running store before executing
+the command. The default model path is `/home/weights/Qwen3-32B-W8A8`. Prefill
+uses NPU 14 and Decode uses NPU 12. Override these with `MODEL_PATH`,
+`PREFILL_DEVICES`, and `DECODE_DEVICES`. The services listen on ports
+30000, 40000, and 50000, with 31000 for Prefill bootstrap. Override these
+with `PREFILL_PORT`, `DECODE_PORT`, `ROUTER_PORT`, and `BOOTSTRAP_PORT`.
+
+The test passes when the router returns a chat completion with non-empty
+message content. It shuts down the services on exit and prints the output
+directory containing the service logs and request and response JSON. Set
+`LOG_DIR` to choose the output directory.
+
 ### Ascend HiCache L2/L3 with NPU MemCache
 
 Files:
